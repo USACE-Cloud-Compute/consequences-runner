@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/HydrologicEngineeringCenter/go-statistics v0.0.0-20261015125231-029bb81f1048
-	github.com/USACE/go-consequences v0.0.0-20261015130757-687d575d3a8e
+	github.com/USACE/go-consequences v0.0.0-20260925171900-1d1a23434016
 	github.com/dewberry/gdal v0.3.4
 	github.com/furstenheim/ConcaveHull v0.0.0-20181124172300-79de6d753046
 	github.com/tidwall/rtree v1.10.0
