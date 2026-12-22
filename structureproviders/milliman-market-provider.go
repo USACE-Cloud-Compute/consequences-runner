@@ -183,7 +183,9 @@ func (mds *MillimanDataSet) filter(bbox geography.BBox) *MillimanDataSet {
 	}
 	newAssets := make([]MillimanAsset, 0)
 	for _, a := range mds.assets {
-		if contains(bbox, geography.Location{X: a.lon, Y: a.lat}) {
+		loc := geography.Point{}
+		loc.AddPoint(a.lon, a.lat, 0)
+		if contains(bbox, loc) {
 			newAssets = append(newAssets, a)
 		}
 	}
@@ -191,7 +193,7 @@ func (mds *MillimanDataSet) filter(bbox geography.BBox) *MillimanDataSet {
 	return &newds
 }
 func contains(bbox geography.BBox, p geography.Location) bool {
-	return bbox.Bbox[0] <= p.X && p.X <= bbox.Bbox[2] && bbox.Bbox[3] <= p.Y && p.Y <= bbox.Bbox[1]
+	return bbox.Bbox[0] <= p.X(0) && p.X(0) <= bbox.Bbox[2] && bbox.Bbox[3] <= p.Y(0) && p.Y(0) <= bbox.Bbox[1]
 }
 func InitMillimanStructureProvider(filepath string) (*MillimanDataSet, error) {
 	//validation?

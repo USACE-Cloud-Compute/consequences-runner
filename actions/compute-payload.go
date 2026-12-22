@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	"github.com/USACE/go-consequences/consequences"
-	"github.com/USACE/go-consequences/geography"
 	"github.com/USACE/go-consequences/hazardproviders"
 	"github.com/USACE/go-consequences/hazards"
 	"github.com/USACE/go-consequences/resultswriters"
@@ -150,7 +149,7 @@ func (ar *ComputeEventAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	} else {
@@ -159,7 +158,7 @@ func (ar *ComputeEventAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	}
@@ -203,7 +202,7 @@ func (ar *ComputeEventAction) Run() error {
 	fmt.Println(bbox.ToString())
 	abstractSP.ByBbox(bbox, func(f consequences.Receptor) {
 		//ProvideHazard works off of a geography.Location
-		d, err2 := hp.Hazard(geography.Location{X: f.Location().X, Y: f.Location().Y})
+		d, err2 := hp.Hazard(f)
 		//compute damages based on hazard being able to provide depth
 		if err2 == nil {
 			r, err3 := f.Compute(d)
@@ -253,7 +252,7 @@ func (ar *ComputeCoastalEventAction) Run() error {
 	if err != nil {
 		return err
 	}
-	fmt.Sprintln(sp.FilePath)
+	fmt.Println(sp.FilePath)
 
 	//initalize a psql results writer
 	var rw consequences.ResultsWriter
@@ -285,7 +284,7 @@ func (ar *ComputeCoastalEventAction) Run() error {
 	fmt.Println(bbox.ToString())
 	sp.ByBbox(bbox, func(f consequences.Receptor) {
 		//ProvideHazard works off of a geography.Location
-		d, err2 := hp.Hazard(geography.Location{X: f.Location().X, Y: f.Location().Y})
+		d, err2 := hp.Hazard(f)
 		//compute damages based on hazard being able to provide depth
 		if err2 == nil {
 			r, err3 := f.Compute(d)
@@ -372,7 +371,7 @@ func (ar *ComputeFrequencyAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	} else {
@@ -381,7 +380,7 @@ func (ar *ComputeFrequencyAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	}
@@ -546,7 +545,7 @@ func ComputeMultiFrequency(hps []hazardproviders.HazardProvider, freqs []float64
 		gotWet := false
 		firstProb := 0.0
 		for index, hp := range hps {
-			d, err := hp.Hazard(geography.Location{X: f.Location().X, Y: f.Location().Y})
+			d, err := hp.Hazard(f)
 			hazarddata = append(hazarddata, d)
 			//compute damages based on hazard being able to provide depth
 

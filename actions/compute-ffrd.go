@@ -11,7 +11,6 @@ import (
 
 	"github.com/USACE/go-consequences/compute"
 	"github.com/USACE/go-consequences/consequences"
-	"github.com/USACE/go-consequences/geography"
 	gc "github.com/USACE/go-consequences/hazardproviders"
 	"github.com/USACE/go-consequences/hazards"
 	"github.com/USACE/go-consequences/resultswriters"
@@ -127,7 +126,7 @@ func (ar *FemaMultiParameterFrequencyBasedAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	} else {
@@ -136,7 +135,7 @@ func (ar *FemaMultiParameterFrequencyBasedAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	}
@@ -183,7 +182,7 @@ func ComputeMultiFrequencyMeanStdev(hps []lhp.Mean_and_stdev_HazardProvider, fre
 		if !sok {
 			return
 		}
-		results := []interface{}{s.Name, s.StructVal, s.NumStories, s.FoundType, s.FoundHt, s.Location().X, s.Location().Y, s.OccType.Name, s.DamCat, "unkown", s.FoundHt + s.GroundElevation, s.GroundElevation, 0.0, 0.0, 0.0, 0.0}
+		results := []interface{}{s.Name, s.StructVal, s.NumStories, s.FoundType, s.FoundHt, s.Location().X(0), s.Location().Y(0), s.OccType.Name, s.DamCat, "unkown", s.FoundHt + s.GroundElevation, s.GroundElevation, 0.0, 0.0, 0.0, 0.0}
 
 		msEADs := make([]float64, len(freqs))
 		mcEADs := make([]float64, len(freqs))
@@ -193,7 +192,7 @@ func ComputeMultiFrequencyMeanStdev(hps []lhp.Mean_and_stdev_HazardProvider, fre
 		gotWet := false
 		firstProb := 0.0
 		for index, hp := range hps {
-			d, err := hp.Hazards(geography.Location{X: f.Location().X, Y: f.Location().Y})
+			d, err := hp.Hazards(f.Location())
 			//compute damages based on hazard being able to provide depth
 			if err != nil {
 				results = append(results, 0.0)
@@ -384,7 +383,7 @@ func (ar *FemaSingleParameterFrequencyBasedAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	} else {
@@ -393,7 +392,7 @@ func (ar *FemaSingleParameterFrequencyBasedAction) Run() error {
 		if err != nil {
 			return err
 		}
-		fmt.Sprintln(sp.FilePath)
+		fmt.Println(sp.FilePath)
 		sr = sp.SpatialReference()
 		abstractSP = sp
 	}
@@ -451,7 +450,7 @@ func ComputeMultiFrequencyMeanStdev_SingleParameter(hps []lhp.SingleParameter_Me
 		gotWet := false
 		firstProb := 0.0
 		for index, hp := range hps {
-			d, err := hp.Hazards(geography.Location{X: f.Location().X, Y: f.Location().Y})
+			d, err := hp.Hazards(f.Location())
 			//compute damages based on hazard being able to provide depth
 			if err != nil {
 				results = append(results, 0.0)
