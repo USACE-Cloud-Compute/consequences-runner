@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/HydrologicEngineeringCenter/go-statistics v0.0.0-20261015125231-029bb81f1048
-	github.com/USACE/go-consequences v0.0.0-20261015130757-687d575d3a8e
+	github.com/USACE/go-consequences v0.0.0-20261221200449-54a17fc611e7
 	github.com/dewberry/gdal v0.3.4
 	github.com/usace-cloud-compute/cc-go-sdk v0.0.0-20251124210849-b455e063a7ea
 	github.com/usace-cloud-compute/filesapi v0.0.0-20251107191432-8084e0da4b5c

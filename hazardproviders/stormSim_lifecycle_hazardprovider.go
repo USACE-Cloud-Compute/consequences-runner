@@ -188,10 +188,10 @@ func parseEventsFile(filepath string, layername string, driver string) (map[stri
 }
 
 type ADDInfo struct {
-	storm_ids []string
-	arrivals  []time.Time
-	watersurface    []float64
-	durations []float64
+	storm_ids    []string
+	arrivals     []time.Time
+	watersurface []float64
+	durations    []float64
 }
 
 func parseResponsesFile(filepath string, layername string, driver string, n int, lifecycle int) (ADDInfo, error) {
@@ -200,9 +200,9 @@ func parseResponsesFile(filepath string, layername string, driver string, n int,
 	watersurface := make([]float64, n)
 	durations := make([]float64, n)
 	ret := ADDInfo{
-		arrivals:  arrivals,
-		watersurface:    watersurface,
-		durations: durations,
+		arrivals:     arrivals,
+		watersurface: watersurface,
+		durations:    durations,
 	}
 
 	d := gdal.OGRDriverByName(driver)
@@ -318,7 +318,7 @@ func (c stormsimLifecycleMultiHazardProvider) Hazard(l geography.Location) (haza
 
 	for i, d := range c.depths {
 		hd := hazards.HazardData{
-			Depth:       d - l.Z,
+			Depth:       d - l.Z(0),
 			Velocity:    0,
 			ArrivalTime: c.arrivals[i],
 			Erosion:     0,
@@ -335,7 +335,7 @@ func (c stormsimLifecycleMultiHazardProvider) Hazard(l geography.Location) (haza
 		hm.Append(h.(hazards.ArrivalDepthandDurationEvent))
 	}
 	test_geom := gdal.Create(gdal.GT_Point)
-	test_geom.AddPoint(l.X, l.Y, 0)
+	test_geom.AddPoint(l.Point(0))
 
 	if !c.geom.Contains(test_geom) {
 		return &hm, errors.New("Provided hazard location is outside the reach boundary")

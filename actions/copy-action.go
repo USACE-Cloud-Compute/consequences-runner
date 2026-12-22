@@ -21,7 +21,7 @@ func (ca *CopyAction) Run() error {
 	pl := pm.Payload
 
 	for _, i := range pl.Inputs {
-		for pk, _ := range i.Paths {
+		for pk := range i.Paths {
 			input := cc.CopyToLocalInput{
 				DsName:    i.Name,
 				PathKey:   pk,
